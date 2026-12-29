@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>B48A010 王家峰 的個人行事曆</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="個人行事曆首頁">
+        <span class="brand-mark" aria-hidden="true">日</span>
+        <span>每日安排</span>
+      </a>
+      <span class="local-badge"><span class="status-dot"></span>資料儲存於此裝置</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">MY DAILY PLANNER</p>
+        <h1 id="page-title">B48A010 王家峰 的個人行事曆</h1>
+        <p class="subtitle">把今天要做的事，一件一件安排好。</p>
+      </div>
+      <div class="today-card" aria-label="今天日期">
+        <span class="today-label">今天</span>
+        <strong id="today-display">—</strong>
+      </div>
+    </section>
+
+    <section class="planner-grid">
+      <aside class="panel add-panel" aria-labelledby="add-title">
+        <div class="panel-heading">
+          <div class="heading-icon" aria-hidden="true">＋</div>
+          <div>
+            <h2 id="add-title">新增行程</h2>
+            <p>安排一件接下來要做的事</p>
+          </div>
+        </div>
+        <form id="event-form">
+          <label class="field-label" for="event-date">日期</label>
+          <input id="event-date" name="date" type="date" required>
+
+          <label class="field-label" for="event-time">開始時間</label>
+          <input id="event-time" name="time" type="time" value="09:00" required>
+
+          <label class="field-label" for="event-title">行程內容</label>
+          <input id="event-title" name="title" type="text" maxlength="100" placeholder="例如：完成數學作業" required>
+
+          <span class="field-label">分類顏色</span>
+          <div class="category-options" role="radiogroup" aria-label="行程分類">
+            <label class="category-option category-class"><input type="radio" name="category" value="上課" checked><span class="category-dot"></span>上課</label>
+            <label class="category-option category-work"><input type="radio" name="category" value="作業"><span class="category-dot"></span>作業</label>
+            <label class="category-option category-life"><input type="radio" name="category" value="生活"><span class="category-dot"></span>生活</label>
+          </div>
+          <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> 新增行程</button>
+        </form>
+        <p class="privacy-note"><span aria-hidden="true">▣</span> 行程會自動儲存在這台裝置的瀏覽器</p>
+      </aside>
+
+      <section class="panel schedule-panel" aria-labelledby="schedule-title">
+        <div class="schedule-top">
+          <div>
+            <p class="eyebrow">YOUR SCHEDULE</p>
+            <h2 id="schedule-title">行程清單</h2>
+          </div>
+          <label class="date-picker-wrap" for="selected-date"><span aria-hidden="true">▦</span><input id="selected-date" type="date" aria-label="選擇要查看的日期"></label>
+        </div>
+        <div class="daily-stats" aria-label="今日行程統計">
+          <div class="stat-card"><span>今日總行程</span><strong id="stat-total">0</strong></div>
+          <div class="stat-card"><span>已完成</span><strong id="stat-completed">0</strong></div>
+          <div class="stat-card"><span>待完成</span><strong id="stat-pending">0</strong></div>
+        </div>
+        <div class="progress-section">
+          <div class="progress-caption"><span>完成進度</span><strong id="progress-label">0%</strong></div>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-label="今日行程完成進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+        </div>
+        <div class="list-summary">
+          <p id="selected-date-label">—</p>
+          <div class="list-summary-actions"><span id="event-count" class="count-pill">0 項行程</span><button id="clear-day" class="clear-button" type="button">清空今日行程</button></div>
+        </div>
+        <div id="event-list" class="event-list" aria-live="polite"></div>
+      </section>
+    </section>
+    <footer>慢慢來，照著自己的步調完成今天。</footer>
+  </main>
+</body>
+</html>
